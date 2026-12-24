@@ -1,0 +1,17 @@
+﻿Chain INPUT (policy DROP 0 packets, 0 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination         
+1           0        0 ACCEPT     0    --  lo     *       0.0.0.0/0            0.0.0.0/0           
+2           0        0 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+3           0        0 ACCEPT     0    --  *      *       10.13.2.0/24         0.0.0.0/0           
+4        3996   175824 LOG        0    --  *      *       10.13.1.0/24         0.0.0.0/0            LOG flags 0 level 4 prefix "FW-INPUT-DROP "
+5        3996   175824 DROP       0    --  *      *       10.13.1.0/24         0.0.0.0/0           
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination         
+1          34     3516 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2           0        0 ACCEPT     0    --  *      *       10.13.2.0/24         0.0.0.0/0            ctstate NEW
+3           1       60 ACCEPT     6    --  *      *       0.0.0.0/0            10.13.2.10           tcp dpt:80 ctstate NEW
+4           3      180 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination         
